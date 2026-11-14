@@ -22,9 +22,9 @@ window.NODE_WEB_CONFIG = {
   // ================================================================
   defaultVlessConfig: {
     // ---- 基础连接参数 ----
-    uuid: "99999999-9999-8999-9999-99abcdefabcd",
-    host: "lin.kyma.dpdns.org",
-    sni: "lin.kyma.dpdns.org",
+    uuid: "11111111-1111-8111-9111-11abcdefabcd",
+    host: "4f858359c2a4496bae02f7a501f3e388.50dc79f6927b4c958d4999682ef05a96.kyma.dpdns.org",
+    sni: "4f858359c2a4496bae02f7a501f3e388.50dc79f6927b4c958d4999682ef05a96.kyma.dpdns.org",
     path: "/?ed=2048",
 
     // ---- 高级参数 ----
@@ -108,13 +108,14 @@ window.NODE_WEB_CONFIG = {
   // 高级配置中的下拉候选值（留空数组则不显示候选）
   vlessPresets: {
     uuid: [
+      "11111111-1111-8111-9111-11abcdefabcd",
       "471a8e64-7b21-4703-b1d1-45a221098459",
       "98765432-10fe-dcba-9876-543210fedcba",
       "99999999-9999-8999-9999-99abcdefabcd",
       "88888888-8888-8888-9888-88abcdefabcd"
     ],
     host: [
-      "lin.kyma.dpdns.org",
+      "4f858359c2a4496bae02f7a501f3e388.50dc79f6927b4c958d4999682ef05a96.kyma.dpdns.org",
       "node.knny.dpdns.org",
       "node.soren920.dpdns.org",
       "onlycore.knny.dpdns.org",
@@ -122,7 +123,7 @@ window.NODE_WEB_CONFIG = {
       "el.kyma.dpdns.org"
     ],
     sni: [
-      "lin.kyma.dpdns.org",
+      "4f858359c2a4496bae02f7a501f3e388.50dc79f6927b4c958d4999682ef05a96.kyma.dpdns.org",
       "node.knny.dpdns.org",
       "node.soren920.dpdns.org",
       "onlycore.knny.dpdns.org",
