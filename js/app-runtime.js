@@ -138,11 +138,53 @@
       }
 
       function loadSavedToken() {
-        const token = localStorage.getItem(getGithubTokenStorageKey());
-        if (token) {
-          document.getElementById("githubToken").value = token;
-          console.log("✅ 从本地存储加载GitHub令牌");
+        try {
+          const token = localStorage.getItem(getGithubTokenStorageKey());
+          if (token) {
+            document.getElementById("githubToken").value = token;
+            console.log("✅ 从本地存储加载GitHub令牌");
+          }
+        } catch (e) {
+          console.warn("读取本地存储中的GitHub令牌失败:", e);
         }
+      }
+
+      let githubTokenStorageWarned = false;
+
+      function saveGithubTokenToLocal() {
+        const tokenInput = document.getElementById("githubToken");
+        const saveCheckbox = document.getElementById("saveToken");
+        if (!tokenInput || !saveCheckbox) return;
+
+        try {
+          const token = tokenInput.value.trim();
+          const storageKey = getGithubTokenStorageKey();
+          if (saveCheckbox.checked && token) {
+            localStorage.setItem(storageKey, token);
+          } else {
+            localStorage.removeItem(storageKey);
+          }
+        } catch (e) {
+          console.warn("保存GitHub令牌到本地存储失败:", e);
+          if (!githubTokenStorageWarned) {
+            githubTokenStorageWarned = true;
+            showNotification(
+              "提示",
+              "当前浏览器无法保存GitHub令牌到本地存储，请检查是否处于无痕模式或禁用了本地存储。",
+              "error",
+            );
+          }
+        }
+      }
+
+      function initGithubTokenPersistence() {
+        const tokenInput = document.getElementById("githubToken");
+        const saveCheckbox = document.getElementById("saveToken");
+        if (!tokenInput || !saveCheckbox) return;
+
+        tokenInput.addEventListener("input", saveGithubTokenToLocal);
+        tokenInput.addEventListener("change", saveGithubTokenToLocal);
+        saveCheckbox.addEventListener("change", saveGithubTokenToLocal);
       }
 
       function updateStats() {

@@ -311,6 +311,7 @@
           "customUploadPathList",
         );
         initRepoFilePreload();
+        initGithubTokenPersistence();
 
         // 新增：日志控制按钮事件
         document
