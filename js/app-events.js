@@ -188,23 +188,8 @@
           .getElementById("copyAutoBase64Btn")
           .addEventListener("click", () => copyText(data.autoBase64Content));
         document
-          .getElementById("convertToBase64Btn")
-          .addEventListener("click", convertManualToBase64);
-        document
-          .getElementById("copyManualBase64Btn")
-          .addEventListener("click", () => copyText(data.manualBase64Content));
-        document
-          .getElementById("convertToYamlBtn")
-          .addEventListener("click", convertManualToYaml);
-        document
           .getElementById("testParseBtn")
           .addEventListener("click", testVlessParse);
-        document
-          .getElementById("copyYamlBtn")
-          .addEventListener("click", () => copyText(data.manualYamlContent));
-        document
-          .getElementById("downloadYamlBtn")
-          .addEventListener("click", downloadManualYaml);
         document
           .getElementById("uploadYamlBtn")
           .addEventListener("click", uploadManualYaml);
@@ -418,16 +403,8 @@
           }
         });
 
-        // 新增：手动Vless转IP:端口按钮事件
-        document
-          .getElementById("convertToIpPortBtn")
-          .addEventListener("click", convertManualToIpPort);
-        document
-          .getElementById("copyIpPortBtn")
-          .addEventListener("click", () => copyText(data.manualIpPortContent));
-        document
-          .getElementById("downloadIpPortBtn")
-          .addEventListener("click", downloadIpPortTxt);
+        // 初始化手动转换工具：Vless 转换（共用输入框与结果区）
+        initManualVlessTool();
 
         // 初始化手动转换工具标签页
         const manualTabNav = document.getElementById("manualTabNav");

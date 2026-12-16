@@ -1360,132 +1360,155 @@
           <div class="card-body">
             <!-- 手动转换工具标签页导航 -->
             <div class="card-tab-navigation" id="manualTabNav">
-              <button class="card-tab-btn active" data-tab="base64-tab">
-                转Base64
+              <button
+                class="card-tab-btn active"
+                data-tab="manual-vless-tab"
+              >
+                Vless转换
               </button>
-              <button class="card-tab-btn" data-tab="ip-port-tab">
-                转IP:端口
-              </button>
-              <button class="card-tab-btn" data-tab="yaml-tab">转YAML</button>
               <button class="card-tab-btn" data-tab="csv-batch-tab">
                 CSV批量提取
               </button>
               <button class="card-tab-btn" data-tab="ip-csv-tab">
-                IP端口转CSV
+                文本转CSV
               </button>
             </div>
 
-            <!-- 转Base64标签页 -->
-            <div class="card-tab-content active" id="base64-tab">
-              <div class="form-group">
-                <label for="manualVlessInput">粘贴Vless节点（每行一个）</label>
-                <textarea
-                  id="manualVlessInput"
-                  placeholder="粘贴vless://开头的节点链接，每行一个"
-                ></textarea>
-              </div>
-              <div class="button-group">
-                <button id="convertToBase64Btn" class="btn btn-success">
-                  <span>🔗</span> 转换为Base64
-                </button>
-                <button id="copyManualBase64Btn" class="btn btn-info">
-                  <span>📋</span> 复制Base64
-                </button>
-              </div>
-              <div
-                class="result-box"
-                id="manualBase64Section"
-                style="display: none; margin-top: 12px"
-              >
-                <div class="result-header">
-                  <h3>手动转换的Base64订阅</h3>
+            <!-- Vless转换标签页 -->
+            <div class="card-tab-content active" id="manual-vless-tab">
+              <div class="nt-tool">
+                <div class="form-group">
+                  <label for="vlessConvertInput"
+                    >粘贴Vless节点（每行一个）</label
+                  >
+                  <textarea
+                    id="vlessConvertInput"
+                    rows="7"
+                    placeholder="粘贴vless://开头的节点链接，每行一个"
+                  ></textarea>
+                  <div class="nt-hint">
+                    一次粘贴，可在下方选择输出为 Base64、Clash YAML、IP:端口
+                    TXT 或 IP/端口 CSV
+                  </div>
                 </div>
-                <div id="manualBase64Output" class="result-content empty">
-                  Base64内容将在这里显示...
-                </div>
-              </div>
-            </div>
 
-            <!-- 转IP:端口标签页 -->
-            <div class="card-tab-content" id="ip-port-tab">
-              <div class="form-group">
-                <label for="manualVlessInput2">粘贴Vless节点（每行一个）</label>
-                <textarea
-                  id="manualVlessInput2"
-                  placeholder="粘贴vless://开头的节点链接，每行一个"
-                ></textarea>
-              </div>
-              <div class="button-group">
-                <button id="convertToIpPortBtn" class="btn btn-success">
-                  <span>🔗</span> 提取IP:端口
-                </button>
-                <button id="copyIpPortBtn" class="btn btn-info">
-                  <span>📋</span> 复制IP:端口
-                </button>
-                <button id="downloadIpPortBtn" class="btn btn-primary">
-                  <span>📁</span> 下载TXT
-                </button>
-              </div>
-              <div
-                class="result-box"
-                id="manualIpPortSection"
-                style="display: none; margin-top: 12px"
-              >
-                <div class="result-header">
-                  <h3>提取的IP:端口列表</h3>
+                <div class="form-group">
+                  <label>输出类型</label>
+                  <div
+                    class="nt-output-modes"
+                    id="vlessOutputModes"
+                    role="group"
+                    aria-label="Vless输出类型"
+                  >
+                    <button
+                      type="button"
+                      class="nt-output-mode active"
+                      data-mode="base64"
+                      aria-pressed="true"
+                    >
+                      Base64订阅
+                    </button>
+                    <button
+                      type="button"
+                      class="nt-output-mode"
+                      data-mode="yaml"
+                      aria-pressed="false"
+                    >
+                      Clash YAML
+                    </button>
+                    <button
+                      type="button"
+                      class="nt-output-mode"
+                      data-mode="ipport"
+                      aria-pressed="false"
+                    >
+                      IP:端口 TXT
+                    </button>
+                    <button
+                      type="button"
+                      class="nt-output-mode"
+                      data-mode="csv"
+                      aria-pressed="false"
+                    >
+                      IP/端口 CSV
+                    </button>
+                  </div>
                 </div>
-                <div id="manualIpPortOutput" class="result-content empty">
-                  IP:端口列表将在这里显示...
-                </div>
-              </div>
-            </div>
 
-            <!-- 转YAML标签页 -->
-            <div class="card-tab-content" id="yaml-tab">
-              <div class="form-group">
-                <label for="manualVlessInput3">粘贴Vless节点（每行一个）</label>
-                <textarea
-                  id="manualVlessInput3"
-                  placeholder="粘贴vless://开头的节点链接，每行一个"
-                ></textarea>
-              </div>
-              <div class="form-group">
-                <label for="yamlFileName"
-                  >YAML文件名（可选，默认值见 config.js 的 clash.fileName）</label
+                <div class="form-group" id="vlessYamlOptions" hidden>
+                  <label for="yamlFileName"
+                    >YAML文件名（可选，默认值见 config.js 的
+                    clash.fileName）</label
+                  >
+                  <input
+                    type="text"
+                    id="yamlFileName"
+                    placeholder="clash-config.yaml"
+                  />
+                </div>
+
+                <div class="form-group" id="vlessCsvOptions" hidden>
+                  <label class="nt-checkbox-row" for="vlessCsvDedupe">
+                    <input type="checkbox" id="vlessCsvDedupe" checked />
+                    <span>按 IP:端口 去重（仅保留首次出现的记录）</span>
+                  </label>
+                </div>
+
+                <div class="button-group">
+                  <button
+                    type="button"
+                    id="vlessConvertBtn"
+                    class="btn btn-success btn-block"
+                  >
+                    <span>🔁</span> 开始转换
+                  </button>
+                </div>
+
+                <div
+                  class="result-box nt-result-box"
+                  id="vlessResultSection"
+                  hidden
                 >
-                <input
-                  type="text"
-                  id="yamlFileName"
-                  placeholder="clash-config.yaml"
-                />
-              </div>
-              <div class="button-group">
-                <button id="convertToYamlBtn" class="btn btn-success">
-                  <span>🔧</span> 转换为YAML
-                </button>
-                <button id="testParseBtn" class="btn btn-info">
-                  <span>🧪</span> 测试解析
-                </button>
-                <button id="copyYamlBtn" class="btn btn-info">
-                  <span>📋</span> 复制YAML
-                </button>
-                <button id="downloadYamlBtn" class="btn btn-primary">
-                  <span>📁</span> 下载YAML
-                </button>
-                <button id="uploadYamlBtn" class="btn btn-upload-yaml">
-                  <span>📤</span> 上传YAML
-                </button>
-              </div>
-              <div
-                class="result-box"
-                id="manualYamlSection"
-                style="display: none; margin-top: 12px"
-              >
-                <div class="result-header">
-                  <h3>转换的Clash YAML配置</h3>
-                </div>
-                <div id="manualYamlOutput" class="result-content empty">
-                  YAML配置将在这里显示...
+                  <div class="result-header">
+                    <h3 id="vlessResultTitle">转换结果</h3>
+                    <div class="button-group">
+                      <button
+                        type="button"
+                        id="copyVlessResultBtn"
+                        class="btn btn-info btn-sm"
+                      >
+                        复制
+                      </button>
+                      <button
+                        type="button"
+                        id="downloadVlessResultBtn"
+                        class="btn btn-primary btn-sm"
+                      >
+                        下载
+                      </button>
+                      <button
+                        type="button"
+                        id="testParseBtn"
+                        class="btn btn-info btn-sm nt-yaml-only"
+                        hidden
+                      >
+                        测试解析
+                      </button>
+                      <button
+                        type="button"
+                        id="uploadYamlBtn"
+                        class="btn btn-upload-yaml btn-sm nt-yaml-only"
+                        hidden
+                      >
+                        上传YAML
+                      </button>
+                    </div>
+                  </div>
+                  <div class="nt-result-stats" id="vlessResultStats"></div>
+                  <pre
+                    class="result-content nt-preview"
+                    id="vlessResultOutput"
+                  ></pre>
                 </div>
               </div>
             </div>

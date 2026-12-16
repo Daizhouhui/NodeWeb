@@ -156,6 +156,7 @@ let data = {
   manualBase64Content: "", // 手动转换Base64
   manualIpPortContent: "", // 手动提取IP:端口
   manualYamlContent: "", // 手动转换YAML
+  manualVlessCsvContent: "", // 手动Vless转IP/端口CSV
   mergedYamlContent: "", // 合并生成的YAML
   remoteNodes: [],
   uniqueNodes: [],

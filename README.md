@@ -40,7 +40,7 @@
 - `js/app-github.js`：远程下载、合并、上传与一键同步。
 - `js/app-clash.js`：Clash YAML 生成与 Vless URL 解析。
 - `js/app-runtime.js`：通知、日志、二维码、IP 属地与通用工具。
-- `js/app-node-tools.js`：手动转换工具卡片中的“CSV批量提取”和“IP端口转CSV”功能。
+- `js/app-node-tools.js`：手动转换工具卡片中的“CSV批量提取”和“文本转CSV”功能。
 
 脚本按上述顺序加载，函数与全局状态的作用范围与原单文件版本一致。
 
@@ -158,13 +158,15 @@ Worker 地址在 `config.js` 的 `github.worker.baseUrl` 中配置，管理仓�
 
 ## 4. 手动转换工具
 
-页面下方的“手动转换工具”可独立处理已有节点与 IP 端口数据：
+页面下方的“手动转换工具”包含三个标签页：
 
-- **转Base64**：将每行一个的 VLESS 链接转换为 Base64 订阅。
-- **转IP:端口**：从 VLESS 链接提取地址和端口，可复制或下载 TXT。
-- **转YAML**：生成 Clash YAML，可测试解析、复制、下载；页面提供上传 YAML 的操作。
+- **Vless转换**：一个共用输入框粘贴 Vless 链接，选择输出类型后转换：
+  - **Base64订阅**：转换为 Base64 订阅，可复制或下载 TXT。
+  - **Clash YAML**：生成 Clash YAML，可测试解析、复制、下载，页面提供上传 YAML 的操作。
+  - **IP:端口 TXT**：从 VLESS 链接提取地址和端口，可复制或下载 TXT。
+  - **IP/端口 CSV**：从 VLESS 链接提取地址和端口，输出两列（`ip,port`）CSV，支持按 IP:端口 去重，可复制或下载带 BOM 的 CSV。
 - **CSV批量提取**：上传最多 100 个 CSV 文件，自动识别 IP 和端口列并批量提取，可配置连接符、条目分隔符及合并/去重/保留来源，结果可复制或下载 TXT。
-- **IP端口转CSV**：解析 `ip:port`、空格、`-`、`|`、`http(s)://`、单行多组合及 `vless://` 别名等格式，按所选列输出 CSV 表格，可复制或下载 CSV。
+- **文本转CSV**：解析 `ip:port`、空格、`-`、`|`、`http(s)://`、单行多组合及 `vless://` 别名等格式，按所选列输出 CSV 表格，可复制或下载 CSV。
 
 ## 常见问题
 
