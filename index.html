@@ -1354,7 +1354,7 @@
           <div class="card-header">
             <h2>
               <span>🔄</span>
-              手动Vless转换工具
+              手动转换工具
             </h2>
           </div>
           <div class="card-body">
@@ -1367,6 +1367,12 @@
                 转IP:端口
               </button>
               <button class="card-tab-btn" data-tab="yaml-tab">转YAML</button>
+              <button class="card-tab-btn" data-tab="csv-batch-tab">
+                CSV批量提取
+              </button>
+              <button class="card-tab-btn" data-tab="ip-csv-tab">
+                IP端口转CSV
+              </button>
             </div>
 
             <!-- 转Base64标签页 -->
@@ -1483,6 +1489,230 @@
                 </div>
               </div>
             </div>
+
+            <!-- CSV批量提取标签页 -->
+            <div class="card-tab-content" id="csv-batch-tab">
+              <div class="nt-tool">
+                <div class="form-group">
+                  <label>上传CSV文件（支持1-100个）</label>
+                  <div class="nt-upload-area" id="ntDropArea">
+                    <div class="nt-upload-icon">📄</div>
+                    <p class="nt-upload-title">拖放CSV文件到此处，或点击选择</p>
+                    <input
+                      type="file"
+                      id="ntFileInput"
+                      accept=".csv,text/csv"
+                      multiple
+                      hidden
+                    />
+                    <button
+                      type="button"
+                      id="ntSelectFileBtn"
+                      class="btn btn-info btn-sm"
+                    >
+                      选择CSV文件
+                    </button>
+                    <div class="nt-hint" id="ntFileInfo">
+                      未选择文件（最多100个）
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nt-file-panel" id="ntFileListPanel" hidden>
+                  <div class="nt-file-list" id="ntFileList"></div>
+                  <div class="nt-file-actions">
+                    <button
+                      type="button"
+                      id="ntAddMoreFilesBtn"
+                      class="btn btn-info btn-sm"
+                    >
+                      ＋ 添加更多
+                    </button>
+                    <button
+                      type="button"
+                      id="ntClearFilesBtn"
+                      class="btn btn-warning btn-sm"
+                    >
+                      清空文件
+                    </button>
+                  </div>
+                </div>
+
+                <div class="nt-progress" id="ntBatchProcessing" hidden>
+                  <div class="nt-progress-status" id="ntBatchStatus">
+                    正在处理文件: 0/0
+                  </div>
+                  <div class="nt-progress-bar">
+                    <div class="nt-progress-fill" id="ntProgressFill"></div>
+                  </div>
+                </div>
+
+                <div class="nt-config-grid">
+                  <div class="nt-config-item">
+                    <label for="ntConnector">IP与端口连接符</label>
+                    <select id="ntConnector">
+                      <option value=":">冒号 : (ip:port)</option>
+                      <option value="|">竖线 | (ip|port)</option>
+                      <option value="-">连字符 - (ip-port)</option>
+                      <option value="_">下划线 _ (ip_port)</option>
+                      <option value=",">逗号 , (ip,port)</option>
+                    </select>
+                  </div>
+                  <div class="nt-config-item">
+                    <label for="ntSeparator">条目分隔符</label>
+                    <select id="ntSeparator">
+                      <option value=",">逗号 ,</option>
+                      <option value="\n">换行符 (每行一个)</option>
+                      <option value=";">分号 ;</option>
+                      <option value="|">竖线 |</option>
+                      <option value=" ">空格</option>
+                    </select>
+                  </div>
+                  <div class="nt-config-item">
+                    <label for="ntBatchOptions">批量处理选项</label>
+                    <select id="ntBatchOptions">
+                      <option value="merge">合并所有结果</option>
+                      <option value="merge-deduplicate">合并并去重</option>
+                      <option value="keep-source">保留来源信息</option>
+                    </select>
+                    <div class="nt-hint">
+                      “保留来源信息”会在结果后附加来源文件名
+                    </div>
+                  </div>
+                </div>
+
+                <div class="button-group">
+                  <button
+                    type="button"
+                    id="ntExtractBtn"
+                    class="btn btn-success btn-block"
+                  >
+                    ⚙️ 批量提取IP和端口信息
+                  </button>
+                </div>
+
+                <div
+                  class="result-box nt-result-box"
+                  id="ntBatchResultSection"
+                  hidden
+                >
+                  <div class="result-header">
+                    <h3>提取结果</h3>
+                    <div class="button-group">
+                      <button
+                        type="button"
+                        id="ntBatchCopyBtn"
+                        class="btn btn-info btn-sm"
+                      >
+                        复制结果
+                      </button>
+                      <button
+                        type="button"
+                        id="ntBatchDownloadBtn"
+                        class="btn btn-primary btn-sm"
+                      >
+                        下载TXT
+                      </button>
+                      <button
+                        type="button"
+                        id="ntBatchClearBtn"
+                        class="btn btn-warning btn-sm"
+                      >
+                        清空结果
+                      </button>
+                    </div>
+                  </div>
+                  <div class="nt-result-stats" id="ntBatchResultStats">
+                    0 个项目（来自 0 个文件）
+                  </div>
+                  <pre
+                    class="result-content nt-preview"
+                    id="ntBatchPreview"
+                  ></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- IP端口转CSV标签页 -->
+            <div class="card-tab-content" id="ip-csv-tab">
+              <div class="nt-tool">
+                <div class="form-group">
+                  <label for="ntManualInput"
+                    >输入IP和端口（支持多种格式）</label
+                  >
+                  <textarea
+                    id="ntManualInput"
+                    rows="8"
+                    placeholder="输入各种格式的IP和端口，例如：&#10;192.168.1.1:80&#10;192.168.1.2 8080&#10;192.168.1.3-443&#10;192.168.1.4|3306&#10;http://192.168.1.5:9000&#10;vless://uuid@1.2.3.4:443?security=tls#日本 东京&#10;&#10;# 单行输入多个组合，支持各种分隔符：&#10;192.168.1.10:22,192.168.1.11:80&#10;192.168.2.1:8080;192.168.2.2:9000&#10;192.168.3.1-80 192.168.3.2-443&#10;192.168.4.1|3389|192.168.4.2|5900"
+                  ></textarea>
+                  <div class="nt-hint">
+                    支持格式: ip:port, ip port, ip-port, ip|port,
+                    http://ip:port, https://ip:port, vless://...#别名
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="ntOutputColumns">CSV列设置</label>
+                  <select id="ntOutputColumns">
+                    <option value="ip,port">IP, 端口 (两列)</option>
+                    <option value="ip,port,country,region,city">
+                      IP, 端口, 国家, 地区, 城市 (五列)
+                    </option>
+                    <option value="ip,port,protocol">
+                      IP, 端口, 协议 (三列)
+                    </option>
+                    <option value="url,ip,port">
+                      URL, IP, 端口 (三列)
+                    </option>
+                  </select>
+                </div>
+                <div class="button-group">
+                  <button
+                    type="button"
+                    id="ntConvertBtn"
+                    class="btn btn-success btn-block"
+                  >
+                    🔁 转换为CSV表格
+                  </button>
+                </div>
+
+                <div
+                  class="result-box nt-result-box"
+                  id="ntManualResultSection"
+                  hidden
+                >
+                  <div class="result-header">
+                    <h3>转换结果</h3>
+                    <div class="button-group">
+                      <button
+                        type="button"
+                        id="ntManualCopyBtn"
+                        class="btn btn-info btn-sm"
+                      >
+                        复制CSV
+                      </button>
+                      <button
+                        type="button"
+                        id="ntManualDownloadBtn"
+                        class="btn btn-primary btn-sm"
+                      >
+                        下载CSV
+                      </button>
+                      <button
+                        type="button"
+                        id="ntManualClearBtn"
+                        class="btn btn-warning btn-sm"
+                      >
+                        清空结果
+                      </button>
+                    </div>
+                  </div>
+                  <div class="nt-result-stats" id="ntManualResultStats">
+                    0 个项目
+                  </div>
+                  <div class="nt-table-wrap" id="ntManualCsvPreview"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1502,5 +1732,6 @@
     <script src="./js/app-github.js"></script>
     <script src="./js/app-clash.js"></script>
     <script src="./js/app-runtime.js"></script>
+    <script src="./js/app-node-tools.js"></script>
   </body>
 </html>

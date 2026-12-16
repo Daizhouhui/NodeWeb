@@ -3946,3 +3946,219 @@ input.not-detected {
     font-size: 11px;
   }
 }
+
+/* ==================== 手动转换工具：CSV批量提取 / IP端口转CSV ==================== */
+#manualTabNav {
+  flex-wrap: wrap;
+}
+
+.nt-tool [hidden] {
+  display: none !important;
+}
+
+.nt-upload-area {
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-control);
+  padding: 16px;
+  text-align: center;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nt-upload-area:hover,
+.nt-upload-area.nt-dragover {
+  border-color: var(--primary-color);
+  background: var(--surface-color);
+  box-shadow: var(--focus-ring);
+}
+
+.nt-upload-icon {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.nt-upload-title {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.nt-file-panel {
+  margin-bottom: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--surface-color);
+}
+
+.nt-file-list {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.nt-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.nt-file-item:last-child {
+  border-bottom: none;
+}
+
+.nt-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.nt-file-size {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.nt-file-remove {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nt-file-remove:hover {
+  background: var(--light-color);
+  color: var(--danger-color);
+}
+
+.nt-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+}
+
+.nt-progress {
+  margin-bottom: 14px;
+}
+
+.nt-progress-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.nt-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.nt-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--btn-blue-start),
+    var(--btn-blue-end)
+  );
+  transition: width 0.2s ease;
+}
+
+.nt-config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.nt-config-item label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.nt-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.nt-result-box {
+  margin-top: 16px;
+}
+
+.nt-result-box .button-group {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nt-result-stats {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.nt-preview {
+  margin: 0;
+  max-height: 240px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.nt-table-wrap {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-color);
+}
+
+.nt-csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.nt-csv-table th,
+.nt-csv-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.nt-csv-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nt-csv-table tbody tr:last-child td {
+  border-bottom: none;
+}
